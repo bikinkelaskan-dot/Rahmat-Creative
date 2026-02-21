@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme {
+  --font-space-grotesk: "Space Grotesk", sans-serif;
+
+  --color-background: #010101;
+  --color-primary: #4241FE;
+  --color-text: #F6F6F6;
+  --color-text-grey: #8F8F8F;
+
+  --breakpoint-xs: 400px;
+  --breakpoint-xxl: 1440px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #010101;
+  color: #F6F6F6;
+}
+
+/* ===== Hero Rotating Text Animations ===== */
+@keyframes rotateTextDesktop {
+  0%, 20% { transform: translateY(0); }
+  25%, 45% { transform: translateY(-97px); }
+  50%, 70% { transform: translateY(-194px); }
+  75%, 95% { transform: translateY(-291px); }
+  100% { transform: translateY(-388px); }
+}
+
+/* sm breakpoint (640px+) - container height: 65px */
+@keyframes rotateTextSm {
+  0%, 20% { transform: translateY(0); }
+  25%, 45% { transform: translateY(-65px); }
+  50%, 70% { transform: translateY(-130px); }
+  75%, 95% { transform: translateY(-195px); }
+  100% { transform: translateY(-260px); }
+}
+
+/* xs breakpoint (400px+) - container height: 45px */
+@keyframes rotateTextXs {
+  0%, 20% { transform: translateY(0); }
+  25%, 45% { transform: translateY(-45px); }
+  50%, 70% { transform: translateY(-90px); }
+  75%, 95% { transform: translateY(-135px); }
+  100% { transform: translateY(-180px); }
+}
+
+/* default (<400px) - container height: 40px */
+@keyframes rotateTextSmall {
+  0%, 20% { transform: translateY(0); }
+  25%, 45% { transform: translateY(-40px); }
+  50%, 70% { transform: translateY(-80px); }
+  75%, 95% { transform: translateY(-120px); }
+  100% { transform: translateY(-160px); }
+}
+
+@keyframes floatUpDown {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+/* ===== Portfolio Marquee Animations ===== */
+@keyframes scrollCards {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(calc(-908px)); }
+}
+
+@keyframes scrollRecentWorks {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(calc(-3492px)); }
+}
+
+@media (max-width: 768px) {
+  @keyframes scrollCards {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(calc(-624px)); }
+  }
+}
+
+@media (max-width: 576px) {
+  @keyframes scrollCards {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(calc(-544px)); }
+  }
+}
+
+@media (max-width: 400px) {
+  @keyframes scrollCards {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(calc(-440px)); }
+  }
+}
+
+/* ===== Hero Subtitle Wrapper Animation ===== */
+.hero-subtitle-wrapper {
+  animation: rotateTextDesktop 12s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+
+/* Tablet: 641px - 1024px (sm and md breakpoints) */
+@media (max-width: 1024px) and (min-width: 641px) {
+  .hero-subtitle-wrapper {
+    animation-name: rotateTextSm;
+  }
+}
+
+/* Mobile large: 401px - 640px (xs breakpoint) */
+@media (max-width: 640px) and (min-width: 401px) {
+  .hero-subtitle-wrapper {
+    animation-name: rotateTextXs;
+  }
+}
+
+/* Mobile small: 0 - 400px */
+@media (max-width: 400px) {
+  .hero-subtitle-wrapper {
+    animation-name: rotateTextSmall;
+  }
+}
